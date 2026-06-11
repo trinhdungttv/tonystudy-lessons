@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Lãnh Đạo — 5 Khung Tư Duy (Offline)</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { color-scheme: light dark; }
+  body { font-family: "Be Vietnam Pro", system-ui, sans-serif; background-color: #F6F7FB; color: #1A1F2E; min-height: 100vh; transition: background-color 0.3s; }
+  body.dark { background-color: #0c0e16; color: #E7E8F0; }
+  body.dark header { background-color: rgba(12, 14, 22, 0.85); border-color: rgba(255, 255, 255, 0.05); }
+  body.dark nav button { color: rgba(231, 232, 240, 0.5); }
+  body.dark nav button.active { color: #818CF8; border-color: #818CF8; }
+  body.dark main section { background-color: #161a26; border-color: rgba(255, 255, 255, 0.1); }
+  body.dark .option { border-color: rgba(255, 255, 255, 0.1); }
+  body.dark .option:hover { background-color: rgba(255, 255, 255, 0.05); }
+  body.dark .flashcard { background-color: #161a26; border-color: rgba(255, 255, 255, 0.1); }
+
+  header { position: sticky; top: 0; z-index: 40; backdrop-filter: blur(10px); background-color: rgba(246, 247, 251, 0.85); border-bottom: 1px solid rgba(0, 0, 0, 0.05); }
+  .header-content { max-width: 1440px; margin: 0 auto; padding: 1rem 1rem; display: flex; align-items: center; gap: 0.75rem; height: 4rem; }
+  .header-logo { display: flex; align-items: center; gap: 0.625rem; margin-right: auto; min-width: 0; }
+  .logo-icon { width: 2.25rem; height: 2.25rem; border-radius: 0.75rem; display: grid; place-items: center; font-size: 1.25rem; flex-shrink: 0; background: linear-gradient(135deg, #7C3AED, #EC4899); color: white; }
+  .logo-text h1 { font-weight: 800; font-size: 0.95rem; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; }
+  .logo-text p { font-size: 0.7rem; color: rgba(26, 31, 46, 0.5); line-height: 1.2; overflow: hidden; text-overflow: ellipsis; }
+  body.dark .logo-text p { color: rgba(231, 232, 240, 0.4); }
+  
+  #themeToggle { width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; border: 1px solid rgba(0, 0, 0, 0.1); background: transparent; display: grid; place-items: center; cursor: pointer; transition: background-color 0.2s; }
+  #themeToggle:hover { background-color: rgba(0, 0, 0, 0.05); }
+  body.dark #themeToggle { border-color: rgba(255, 255, 255, 0.1); }
+  body.dark #themeToggle:hover { background-color: rgba(255, 255, 255, 0.05); }
+  #themeToggle svg { width: 1.25rem; height: 1.25rem; }
+  .sun-icon { display: block; }
+  .dark .sun-icon { display: none; }
+  .moon-icon { display: none; }
+  .dark .moon-icon { display: block; }
+
+  nav { max-width: 1440px; margin: 0 auto; padding: 0 0.5rem 0 1.5rem; display: flex; gap: 0.25rem; overflow-x: auto; }
+  nav button { white-space: nowrap; padding: 0.7rem 1rem; font-weight: 600; font-size: 0.9rem; color: rgba(26, 31, 46, 0.55); border: none; background: transparent; border-bottom: 2px solid transparent; cursor: pointer; transition: color 0.2s, border-color 0.2s; }
+  nav button.active { color: #4F46E5; border-bottom-color: #4F46E5; }
+
+  main { max-width: 1440px; margin: 0 auto; padding: 1.5rem 1rem; }
+  section { display: none; }
+  section.active { display: block; animation: fadeIn 0.35s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .intro-card { border-radius: 1.5rem; padding: 1.5rem 2rem; color: white; margin-bottom: 1.5rem; background: linear-gradient(135deg, #7C3AED, #EC4899); }
+  .intro-card h1 { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; max-width: 25rem; }
+  .intro-card p { color: rgba(255, 255, 255, 0.8); font-size: 0.95rem; max-width: 25rem; margin-bottom: 1.25rem; }
+  .button-group { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+  .button-group button { padding: 0.625rem 1rem; border-radius: 0.75rem; font-weight: 600; font-size: 0.875rem; border: none; cursor: pointer; transition: opacity 0.2s; }
+  .button-group .primary { background: white; color: #7C3AED; }
+  .button-group .primary:hover { opacity: 0.9; }
+  .button-group .secondary { background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.25); color: white; }
+  .button-group .secondary:hover { opacity: 0.9; }
+
+  .card { border-radius: 0.875rem; border: 1px solid rgba(0, 0, 0, 0.05); background: white; padding: 1rem; margin-bottom: 0.75rem; box-shadow: 0 1px 2px rgba(18, 20, 40, 0.05), 0 12px 32px -16px rgba(18, 20, 40, 0.25); }
+  .card-header { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem; cursor: pointer; text-align: left; width: 100%; background: transparent; border: none; }
+  .card-icon { width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; display: grid; place-items: center; font-size: 1.125rem; flex-shrink: 0; }
+  .card-title { font-weight: 700; flex: 1; }
+  .card-chevron { width: 1.25rem; height: 1.25rem; transition: transform 0.3s; flex-shrink: 0; }
+  .card-chevron.open { transform: rotate(180deg); }
+  .card-body { display: none; padding: 0 1rem 1rem; }
+  .card-body.open { display: block; }
+  .card-text { font-size: 0.875rem; color: rgba(26, 31, 46, 0.75); line-height: 1.5; border-left: 2px solid; padding-left: 0.75rem; margin-bottom: 0.75rem; }
+  body.dark .card-text { color: rgba(231, 232, 240, 0.7); }
+  .card-points { list-style: none; margin: 0; padding: 0; }
+  .card-points li { display: flex; gap: 0.5rem; font-size: 0.875rem; color: rgba(26, 31, 46, 0.75); margin-bottom: 0.375rem; }
+  body.dark .card-points li { color: rgba(231, 232, 240, 0.7); }
+  .card-points .bullet { flex-shrink: 0; }
+
+  .quiz-container { border-radius: 0.875rem; border: 1px solid rgba(0, 0, 0, 0.05); background: white; padding: 1.25rem 1.75rem; box-shadow: 0 1px 2px rgba(18, 20, 40, 0.05), 0 12px 32px -16px rgba(18, 20, 40, 0.25); }
+  .progress-bar { height: 0.5rem; background: rgba(0, 0, 0, 0.05); border-radius: 9999px; overflow: hidden; margin: 1.5rem 0; }
+  .progress-fill { height: 100%; background: #7C3AED; border-radius: 9999px; transition: width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .question { font-size: 1rem; font-weight: 700; line-height: 1.375; margin-bottom: 1.25rem; }
+  .option { width: 100%; text-align: left; padding: 0.875rem 1rem; border-radius: 0.75rem; border: 2px solid rgba(0, 0, 0, 0.08); background: white; font-weight: 500; display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.625rem; cursor: pointer; transition: border-color 0.2s, background-color 0.2s; }
+  .option:hover { border-color: rgba(0, 0, 0, 0.2); }
+  .option:disabled { cursor: not-allowed; }
+  .option-key { width: 1.75rem; height: 1.75rem; border-radius: 0.5rem; background: rgba(0, 0, 0, 0.05); display: grid; place-items: center; font-size: 0.875rem; font-weight: 700; flex-shrink: 0; }
+  .option.correct { border-color: #16a34a; background: rgba(22, 163, 74, 0.1); }
+  .option.correct .option-key { background: #16a34a; color: white; }
+  .option.wrong { border-color: #dc2626; background: rgba(220, 38, 38, 0.1); }
+  .option.wrong .option-key { background: #dc2626; color: white; }
+  .option.inactive { opacity: 0.55; }
+  .explanation { margin-top: 1.25rem; padding: 1rem; border-radius: 0.75rem; font-size: 0.875rem; line-height: 1.5; display: none; }
+  .explanation.show { display: block; }
+  .explanation.correct { background: rgba(22, 163, 74, 0.1); color: #15803d; }
+  .explanation.wrong { background: rgba(220, 38, 38, 0.08); color: #b91c1c; }
+  .nav-button { margin-top: 1.25rem; width: 100%; padding: 0.875rem 1.25rem; border-radius: 0.75rem; background: #7C3AED; color: white; font-weight: 700; border: none; cursor: pointer; display: none; transition: opacity 0.2s; }
+  .nav-button:hover { opacity: 0.9; }
+  .nav-button.show { display: block; }
+
+  .flashcard-section { max-width: 48rem; margin: 0 auto; }
+  .flashcard-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1.25rem; font-size: 0.875rem; }
+  .control-badge { padding: 0.375rem 0.75rem; border-radius: 0.5rem; background: rgba(0, 0, 0, 0.05); font-weight: 600; }
+  body.dark .control-badge { background: rgba(255, 255, 255, 0.1); }
+  .control-badge b { color: #7C3AED; }
+  .flashcard { border-radius: 1.5rem; border: 2px solid rgba(124, 58, 237, 0.2); background: white; perspective: 1400px; height: 16rem; margin-bottom: 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 1.5rem; text-align: center; position: relative; box-shadow: 0 1px 2px rgba(18, 20, 40, 0.05), 0 12px 32px -16px rgba(18, 20, 40, 0.25); }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .flashcard-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; }
+  .flashcard-front { background: white; }
+  .flashcard-back { background: rgba(124, 58, 237, 0.06); transform: rotateY(180deg); }
+  body.dark .flashcard-back { background: rgba(124, 58, 237, 0.15); }
+  .flashcard-label { font-size: 0.75rem; font-weight: 600; color: #7C3AED; margin-bottom: 0.75rem; }
+  .flashcard-text { font-size: 1.125rem; font-weight: 700; line-height: 1.375; }
+  .flashcard-back .flashcard-text { color: #7C3AED; }
+  .flashcard-hint { font-size: 0.75rem; color: rgba(26, 31, 46, 0.4); margin-top: 1rem; }
+  body.dark .flashcard-hint { color: rgba(231, 232, 240, 0.35); }
+  
+  .grade-buttons { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.625rem; opacity: 0.4; pointer-events: none; transition: opacity 0.3s; }
+  .grade-buttons.active { opacity: 1; pointer-events: auto; }
+  .grade-btn { padding: 0.875rem; border-radius: 0.75rem; font-weight: 700; color: white; border: none; cursor: pointer; font-size: 0.875rem; transition: opacity 0.2s; }
+  .grade-btn:hover { opacity: 0.9; }
+  .grade-hard { background: #dc2626; }
+  .grade-good { background: #E08600; }
+  .grade-easy { background: #16a34a; }
+  .grade-sub { display: block; font-size: 0.7rem; font-weight: 400; opacity: 0.8; margin-top: 0.25rem; }
+
+  .result-card { border-radius: 0.875rem; border: 1px solid rgba(0, 0, 0, 0.05); background: white; padding: 1.75rem 2.5rem; text-align: center; max-width: 28rem; margin: 0 auto; box-shadow: 0 1px 2px rgba(18, 20, 40, 0.05), 0 12px 32px -16px rgba(18, 20, 40, 0.25); }
+  .result-score { font-size: 2rem; font-weight: 800; margin-bottom: 1rem; }
+  .result-score-total { font-size: 0.75rem; color: rgba(26, 31, 46, 0.4); }
+  .result-pct { font-size: 0.875rem; font-weight: 600; margin-top: -0.25rem; }
+  .result-title { font-weight: 600; font-size: 1.125rem; margin-bottom: 0.5rem; }
+  .result-message { font-size: 0.875rem; color: rgba(26, 31, 46, 0.55); margin-bottom: 1.5rem; }
+  body.dark .result-message { color: rgba(231, 232, 240, 0.5); }
+  .result-best { font-size: 0.75rem; color: rgba(26, 31, 46, 0.45); margin-bottom: 1.5rem; }
+  body.dark .result-best { color: rgba(231, 232, 240, 0.35); }
+  .result-buttons { display: flex; gap: 0.75rem; }
+  .result-buttons button { flex: 1; padding: 0.75rem; border-radius: 0.75rem; font-weight: 700; border: none; cursor: pointer; transition: opacity 0.2s; }
+  .result-btn-primary { background: #7C3AED; color: white; }
+  .result-btn-primary:hover { opacity: 0.9; }
+  .result-btn-secondary { border: 1px solid rgba(0, 0, 0, 0.1); background: transparent; }
+  .result-btn-secondary:hover { background: rgba(0, 0, 0, 0.05); }
+  body.dark .result-btn-secondary { border-color: rgba(255, 255, 255, 0.15); }
+  body.dark .result-btn-secondary:hover { background: rgba(255, 255, 255, 0.05); }
+
+  footer { max-width: 1440px; margin: 0 auto; padding: 2rem 1rem; text-align: center; font-size: 0.75rem; color: rgba(26, 31, 46, 0.4); }
+  body.dark footer { color: rgba(231, 232, 240, 0.3); }
+
+  @media (max-width: 640px) {
+    .intro-card { padding: 1rem 1.5rem; }
+    .intro-card h1 { font-size: 1.25rem; }
+    .quiz-container { padding: 1.25rem; }
+    .flashcard { height: 14rem; }
+  }
+
+  ::-webkit-scrollbar { width: 10px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: rgba(120, 120, 140, 0.35); border-radius: 99px; }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-content">
+    <div class="header-logo">
+      <div class="logo-icon">🛡️</div>
+      <div class="logo-text">
+        <h1>Lãnh Đạo</h1>
+        <p>5 khung tư duy cơ bản</p>
+      </div>
+    </div>
+    <button id="themeToggle" aria-label="Chế độ sáng/tối">
+      <svg class="sun-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+    </button>
+  </div>
+  <nav id="tabs">
+    <button data-tab="overview" class="active">Tổng quan</button>
+    <button data-tab="quiz">Trắc nghiệm</button>
+    <button data-tab="flash">Flashcard</button>
+  </nav>
+</header>
+
+<main>
+  <section id="view-overview" class="active"></section>
+  <section id="view-quiz"></section>
+  <section id="view-flash"></section>
+</main>
+
+<footer>
+  Nội dung ôn tập lãnh đạo — Tiến độ được lưu trên thiết bị của bạn.
+</footer>
+
+<script>
+const Store = (() => {
+  let mem = {}, ok = true;
+  try {
+    const k = '__t';
+    localStorage.setItem(k, 1);
+    localStorage.removeItem(k);
+  } catch (e) {
+    ok = false;
+  }
+  return {
+    get: (k, d) => {
+      try {
+        const v = ok ? localStorage.getItem(k) : mem[k];
+        return v == null ? d : JSON.parse(v);
+      } catch (e) {
+        return d;
+      }
+    },
+    set: (k, v) => {
+      const s = JSON.stringify(v);
+      try {
+        ok ? localStorage.setItem(k, s) : mem[k] = s;
+      } catch (e) {
+        mem[k] = s;
+      }
+    }
+  };
+})();
+
+const body = document.documentElement;
+const OVERVIEW = [
+  { icon: '🌳', title: 'Triết lý 3 Gốc Rễ', color: '#16A34A', body: 'Ba nền tảng cơ bản để phát triển con người:', points: ['<b>Đạo đức</b> → nuôi dưỡng: trung thực, yêu thương, tôn trọng, biết ơn, chia sẻ', '<b>Trí tuệ</b> → trau dồi: sáng tạo, hợp lý, cân bằng, thông thái, tập trung', '<b>Nghị lực</b> → rèn luyện: kiên trì, quyết tâm, can đảm, độc lập'] },
+  { icon: '📊', title: '5 Cấp độ Lãnh đạo (John Maxwell)', color: '#0EA5E9', body: 'Từ cấp thấp (quyền lực) đến cấp cao (sự kính trọng):', points: ['<b>Cấp 1 — Vị trí</b>: Nghe vì phải (dựa vào quyền lợi)', '<b>Cấp 2 — Sự cho phép</b>: Nghe vì muốn (quan hệ tốt)', '<b>Cấp 3 — Hiệu quả</b>: Nghe vì kết quả (công ty được lợi)', '<b>Cấp 4 — Phát triển người</b>: Nghe vì anh/chị làm tốt cho họ', '<b>Cấp 5 — Đỉnh cao</b>: Nghe vì sự kính trọng'] },
+  { icon: '🎭', title: '8 Phong cách Lãnh đạo', color: '#7C3AED', body: 'Cách tiếp cận khác nhau tùy tình huống:', points: ['<b>Chuyên quyền</b> (độc đoán) · <b>Dân chủ</b> (tham gia) · <b>Ủy quyền</b> (tự chủ) · <b>Pacesetter</b> (dẫn nhịp)', '<b>Transformational</b> (thay đổi) · <b>Transactional</b> (giao dịch) · <b>Bureaucratic</b> (quy trình) · <b>Coaching</b> (hướng dẫn)'] },
+  { icon: '🔺', title: 'Kim tự tháp Học tập (NTL)', color: '#E08600', body: 'Tỷ lệ ghi nhớ tùy phương pháp học:', points: ['<b>Bài giảng</b>: 5% (thụ động nhất) ↑ <b>Đọc sách</b>: 10% ↑ <b>Nghe nhìn</b>: 20% ↑ <b>Thuyết trình</b>: 30% ↑ <b>Thảo luận</b>: 50% ↑ <b>Tự trải nghiệm</b>: 75% ↑ <b>Dạy lại</b>: 90% (chủ động nhất)'] },
+  { icon: '🏔️', title: 'Tháp Nhu cầu Maslow', color: '#DC2626', body: 'Cấp bậc nhu cầu con người (Abraham Maslow, 1954):', points: ['<b>Nhu cầu thiết yếu</b> (cơm áo ở) → <b>An toàn</b> (an ninh, sức khỏe) → <b>Hòa hợp</b> (tình cảm, thân thuộc) → <b>Tôn trọng</b> (sự công nhân, danh dự) → <b>Thể hiện bản thân</b> (thành tựu, sáng tạo)'] }
+];
+
+const QUIZ = [
+  { lvl: 'Cơ bản', q: 'Phát triển con người dựa trên 3 gốc rễ nào?', o: ['Tiền, quyền lực, danh vọng', 'Đạo đức, Trí tuệ, Nghị lực', 'Sức khỏe, Tài chính, Tình cảm', 'Giáo dục, Kinh nghiệm, Kỹ năng'], a: 1, e: '3 gốc rễ: Đạo đức (nuôi dưỡng giá trị), Trí tuệ (trau dồi tư duy), Nghị lực (rèn luyện ý chí).' },
+  { lvl: 'Cơ bản', q: 'Cấp độ lãnh đạo nào dựa trên quyền lực và vị trí?', o: ['Cấp 2: Sự cho phép', 'Cấp 1: Vị trí', 'Cấp 4: Phát triển người', 'Cấp 5: Đỉnh cao'], a: 1, e: 'Cấp 1 dựa vào quyền lực — người phải nghe vì anh/chị có quyền, không phải vì mối quan hệ hay kết quả.' },
+  { lvl: 'Cơ bản', q: 'Ai đề xuất Tháp Nhu cầu có 5 cấp bậc?', o: ['John Maxwell', 'Dale Carnegie', 'Abraham Maslow', 'Simon Sinek'], a: 2, e: 'Abraham Maslow (1908–1970) đề xuất Tháp Nhu cầu trong tác phẩm "Motivation and Personality" (1954).' },
+  { lvl: 'Nâng cao', q: 'Phương pháp học nào giữ được tỷ lệ ghi nhớ cao nhất?', o: ['Bài giảng (5%)', 'Đọc sách (10%)', 'Dạy lại (90%)', 'Nghe nhìn (20%)'], a: 2, e: 'Theo Kim tự tháp học tập (NTL), dạy lại người khác giữ lại ~90% — vì buộc phải xử lý kiến thức chủ động.' },
+  { lvl: 'Nâng cao', q: 'Cấp độ lãnh đạo nào xảy ra khi nhân viên tôn trọng lãnh đạo?', o: ['Cấp 3: Hiệu quả', 'Cấp 4: Phát triển người', 'Cấp 5: Đỉnh cao', 'Cấp 2: Sự cho phép'], a: 2, e: 'Cấp 5 là đỉnh cao — khi mọi người "nghe vì bạn", vì họ kính trọng con người bạn, không chỉ vị trí hay kết quả.' }
+];
+
+const CARDS = [
+  { id: 'c1', front: '3 gốc rễ phát triển con người?', back: 'Đạo đức (nuôi dưỡng) · Trí tuệ (trau dồi) · Nghị lực (rèn luyện)' },
+  { id: 'c2', front: '5 cấp độ lãnh đạo theo John Maxwell?', back: 'Vị trí · Sự cho phép · Hiệu quả · Phát triển người · Đỉnh cao' },
+  { id: 'c3', front: 'Cấp 1 lãnh đạo dựa vào gì?', back: 'Quyền lực và vị trí — người phải nghe vì anh/chị có quyền.' },
+  { id: 'c4', front: 'Cấp 5 lãnh đạo là gì?', back: 'Đỉnh cao — dựa vào sự kính trọng cá nhân, mọi người "nghe vì bạn".' },
+  { id: 'c5', front: '8 phong cách lãnh đạo là gì?', back: 'Chuyên quyền, Dân chủ, Ủy quyền, Pacesetter, Transformational, Transactional, Bureaucratic, Coaching' },
+  { id: 'c6', front: 'Phương pháp học nào giữ nhớ 90%?', back: 'Dạy lại — vì buộc phải xử lý kiến thức một cách chủ động.' },
+  { id: 'c7', front: 'Tháp Nhu cầu Maslow có mấy cấp?', back: '5 cấp: Thiết yếu → An toàn → Hòa hợp → Tôn trọng → Thể hiện bản thân' },
+  { id: 'c8', front: 'Nhu cầu cao nhất trong tháp Maslow?', back: 'Thể hiện bản thân (self-actualization) — thành tựu, sáng tạo, phát triển tiềm năng.' }
+];
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const isDark = body.classList.toggle('dark');
+  Store.set('ld_theme', isDark ? 'dark' : 'light');
+});
+
+const theme = Store.get('ld_theme', matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+if (theme === 'dark') body.classList.add('dark');
+
+document.querySelectorAll('nav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.dataset.tab;
+    document.querySelectorAll('main section').forEach(s => s.classList.remove('active'));
+    document.getElementById('view-' + tab).classList.add('active');
+    if (tab === 'overview') renderOverview();
+    if (tab === 'quiz' && !window.quizState) startQuiz();
+    if (tab === 'flash') renderFlash();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+function renderOverview() {
+  const html = `
+    <div class="intro-card">
+      <h1>Lãnh đạo — 5 Khung Tư Duy Cốt Lõi</h1>
+      <p>Từ 3 gốc rễ, 5 cấp độ, 8 phong cách đến tháp nhu cầu — nền tảng để lãnh đạo hiệu quả.</p>
+      <div class="button-group">
+        <button class="primary" onclick="document.querySelectorAll('nav button')[1].click()">📝 Làm trắc nghiệm</button>
+        <button class="secondary" onclick="document.querySelectorAll('nav button')[2].click()">🎴 Ôn flashcard</button>
+      </div>
+    </div>
+    <p style="font-size: 0.875rem; color: rgba(26, 31, 46, 0.55); margin-bottom: 0.75rem;">Chạm từng mục để mở rộng nội dung.</p>
+    <div>
+      ${OVERVIEW.map((s, i) => `
+        <div class="card" data-ov="${i}">
+          <button class="card-header" onclick="toggleCard(${i})">
+            <div class="card-icon" style="background: ${s.color}1A; color: ${s.color}">${s.icon}</div>
+            <span class="card-title">${s.title}</span>
+            <svg class="card-chevron ${i === 0 ? 'open' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="card-body ${i === 0 ? 'open' : ''}">
+            <p class="card-text" style="border-color: ${s.color}">${s.body}</p>
+            <ul class="card-points">
+              ${s.points.map(p => `<li><span class="bullet" style="color: ${s.color}">▪</span><span>${p}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  document.getElementById('view-overview').innerHTML = html;
+}
+
+function toggleCard(i) {
+  const card = document.querySelectorAll('[data-ov]')[i];
+  const body = card.querySelector('.card-body');
+  const chevron = card.querySelector('.card-chevron');
+  body.classList.toggle('open');
+  chevron.classList.toggle('open');
+}
+
+let quizState = null;
+function startQuiz() {
+  const idx = Array.from({ length: QUIZ.length }, (_, i) => i);
+  for (let k = idx.length - 1; k > 0; k--) {
+    const j = Math.floor(Math.random() * (k + 1));
+    [idx[k], idx[j]] = [idx[j], idx[k]];
+  }
+  quizState = { i: 0, score: 0, answered: false, order: idx };
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const s = quizState;
+  if (s.i >= s.order.length) return quizResult();
+  const q = QUIZ[s.order[s.i]];
+  const prog = Math.round(s.i / s.order.length * 100);
+  const html = `
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; font-size: 0.875rem;">
+      <span style="font-weight: 600;">Câu ${s.i + 1}/${s.order.length}</span>
+      <span style="color: rgba(26, 31, 46, 0.5);">Điểm: <b style="color: #7C3AED">${s.score}</b></span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width: ${prog}%"></div></div>
+    <div class="quiz-container">
+      <span style="background: rgba(0, 0, 0, 0.05); padding: 0.25rem 0.625rem; border-radius: 0.375rem; font-size: 0.75rem; font-weight: 600; display: inline-block; margin-bottom: 1rem;">${q.lvl}</span>
+      <h3 class="question">${q.q}</h3>
+      <div style="margin-bottom: 1rem;">
+        ${q.o.map((opt, oi) => `
+          <button class="option" data-oi="${oi}" onclick="pick(${oi})">
+            <span class="option-key">${String.fromCharCode(65 + oi)}</span>
+            <span>${opt}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="explanation" id="explanation"></div>
+      <button class="nav-button" id="navButton" onclick="nextQ()">Câu tiếp theo →</button>
+    </div>
+  `;
+  document.getElementById('view-quiz').innerHTML = html;
+}
+
+function pick(oi) {
+  const s = quizState;
+  if (s.answered) return;
+  s.answered = true;
+  const q = QUIZ[s.order[s.i]];
+  const correct = q.a;
+  const options = document.querySelectorAll('.option');
+  options.forEach(opt => {
+    const i = +opt.dataset.oi;
+    opt.disabled = true;
+    if (i === correct) {
+      opt.classList.add('correct');
+    } else if (i === oi) {
+      opt.classList.add('wrong');
+    } else {
+      opt.classList.add('inactive');
+    }
+  });
+  if (oi === correct) s.score++;
+  const exp = document.getElementById('explanation');
+  const right = oi === correct;
+  exp.classList.add('show', right ? 'correct' : 'wrong');
+  exp.innerHTML = `<b>${right ? '✓ Chính xác!' : '✕ Chưa đúng.'}</b> ${q.e}`;
+  document.getElementById('navButton').classList.add('show');
+}
+
+function nextQ() {
+  quizState.i++;
+  quizState.answered = false;
+  renderQuiz();
+}
+
+function quizResult() {
+  const s = quizState;
+  const pct = Math.round(s.score / s.order.length * 100);
+  const best = Store.get('ld_quizBest', 0);
+  if (s.score > best) Store.set('ld_quizBest', s.score);
+  let verdict, color;
+  if (pct >= 80) { verdict = 'Xuất sắc! Bạn nắm rất chắc lãnh đạo.'; color = '#16a34a'; }
+  else if (pct >= 50) { verdict = 'Khá tốt. Ôn lại vài điểm còn lỏng.'; color = '#E08600'; }
+  else { verdict = 'Cần ôn lại — quay về Tổng quan & Flashcard.'; color = '#dc2626'; }
+  
+  const html = `
+    <div class="result-card">
+      <div class="result-score"><span>${s.score}</span><span class="result-score-total">/${s.order.length}</span></div>
+      <div class="result-pct" style="color: ${color}">${pct}%</div>
+      <p class="result-title">Hoàn thành!</p>
+      <p class="result-message">${verdict}</p>
+      <p class="result-best">Điểm cao nhất: ${Math.max(best, s.score)}/${s.order.length}</p>
+      <div class="result-buttons">
+        <button class="result-btn-primary" onclick="startQuiz()">Làm lại</button>
+        <button class="result-btn-secondary" onclick="document.querySelectorAll('nav button')[2].click()">Ôn Flashcard</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('view-quiz').innerHTML = html;
+}
+
+const BOX_INTERVAL = { 1: 1, 2: 2, 3: 4, 4: 7, 5: 15 }, DAY = 86400000;
+function simNow() { return Date.now() + Store.get('ld_simOff', 0) * DAY; }
+function getLeit() { const st = Store.get('ld_leit', {}); CARDS.forEach(c => { if (!st[c.id]) st[c.id] = { box: 1, next: 0 }; }); return st; }
+function dueCards() { const st = getLeit(), now = simNow(); return CARDS.filter(c => (st[c.id].next || 0) <= now); }
+function grade(id, g) { const st = getLeit(); let box = st[id].box || 1; if (g === 'hard') box = 1; else if (g === 'easy') box = Math.min(5, box + 1); st[id] = { box, next: simNow() + BOX_INTERVAL[box] * DAY }; Store.set('ld_leit', st); }
+let fs = { queue: [], pos: 0, flipped: false, startTs: 0, reviewed: 0 };
+function renderFlash() { const due = dueCards(); if (fs.queue.length === 0 || fs.pos >= fs.queue.length) { fs = { queue: due.map(c => c.id), pos: 0, flipped: false, startTs: Date.now(), reviewed: 0 }; } drawFlash(); }
+
+function drawFlash() {
+  const st = getLeit(), due = dueCards(), simD = Store.get('ld_simOff', 0);
+  const up = CARDS.map(c => ({ c, n: st[c.id].next || 0 })).filter(x => x.n > simNow()).sort((a, b) => a.n - b.n)[0];
+  const nextLbl = up ? `Thẻ kế tiếp đến hạn sau ~${Math.max(1, Math.ceil((up.n - simNow()) / DAY))} ngày` : 'Tất cả thẻ đang đến hạn';
+  const ctrl = `
+    <div class="flashcard-controls">
+      <div class="control-badge">📅 Đến hạn: <b>${due.length}</b> thẻ</div>
+      <div class="control-badge">⏱️ <span id="fsTimer">00:00</span></div>
+      <div class="control-badge" style="font-size: 0.75rem; color: rgba(26, 31, 46, 0.55);">${nextLbl}</div>
+      <button style="margin-left: auto; padding: 0.375rem 0.75rem; border-radius: 0.5rem; border: 1px solid rgba(0, 0, 0, 0.1); background: transparent; font-size: 0.75rem; font-weight: 600; cursor: pointer;" onclick="simAdv()">⏩ Tua tới ngày mai${simD ? ` · +${simD}d` : ''}</button>
+      <button style="padding: 0.375rem 0.75rem; border-radius: 0.5rem; border: 1px solid rgba(0, 0, 0, 0.1); background: transparent; font-size: 0.75rem; font-weight: 600; cursor: pointer;" onclick="resetLeit()">↺ Reset</button>
+    </div>
+  `;
+  if (fs.pos >= fs.queue.length) {
+    stopFsTimer();
+    const html = `
+      <h2 style="font-size: 1.125rem; font-weight: 800; margin-bottom: 0.5rem;">Flashcard · Lặp lại ngắt quãng</h2>
+      <p style="font-size: 0.875rem; color: rgba(26, 31, 46, 0.55); margin-bottom: 1.25rem;">Hệ thống Leitner 5 hộp — "Dễ" giãn lịch, "Khó" quay lại sớm.</p>
+      ${ctrl}
+      <div class="result-card">
+        <div style="font-size: 3rem; margin-bottom: 0.75rem;">🎉</div>
+        <p class="result-title">Xong phiên hôm nay!</p>
+        <p class="result-message">Đã ôn ${fs.reviewed} thẻ. "Tua tới ngày mai" để xem thẻ tiếp theo cần ôn.</p>
+        <button class="result-btn-primary" onclick="simAdv()">⏩ Tua tới ngày mai</button>
+      </div>
+    `;
+    document.getElementById('view-flash').innerHTML = html;
+    return;
+  }
+  const card = CARDS.find(c => c.id === fs.queue[fs.pos]), box = st[card.id].box;
+  const html = `
+    <h2 style="font-size: 1.125rem; font-weight: 800; margin-bottom: 0.5rem;">Flashcard · Lặp lại ngắt quãng</h2>
+    <p style="font-size: 0.875rem; color: rgba(26, 31, 46, 0.55); margin-bottom: 1.25rem;">Hệ thống Leitner 5 hộp — "Dễ" giãn lịch, "Khó" quay lại sớm.</p>
+    ${ctrl}
+    <div class="flashcard-section">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; font-size: 0.875rem;">
+        <span style="font-weight: 600;">Thẻ ${fs.pos + 1}/${fs.queue.length}</span>
+        <span class="control-badge">Hộp ${box}</span>
+      </div>
+      <div class="flashcard" id="fsCard" onclick="flipFs()">
+        <div class="flashcard-face flashcard-front">
+          <div class="flashcard-label">CÂU HỎI</div>
+          <p class="flashcard-text">${card.front}</p>
+          <p class="flashcard-hint">Chạm để lật →</p>
+        </div>
+        <div class="flashcard-face flashcard-back">
+          <div class="flashcard-label">TRẢ LỜI</div>
+          <p class="flashcard-text">${card.back}</p>
+        </div>
+      </div>
+      <div class="grade-buttons ${fs.flipped ? 'active' : ''}">
+        <button class="grade-btn grade-hard" onclick="ans('hard')">Khó<span class="grade-sub">↺ về hộp 1</span></button>
+        <button class="grade-btn grade-good" onclick="ans('good')">Bình thường<span class="grade-sub">giữ hộp</span></button>
+        <button class="grade-btn grade-easy" onclick="ans('easy')">Dễ<span class="grade-sub">↑ lên hộp</span></button>
+      </div>
+      <p style="text-align: center; font-size: 0.75rem; color: rgba(26, 31, 46, 0.4); margin-top: 0.75rem;">${fs.flipped ? 'Tự đánh giá để app xếp lịch ôn lại.' : 'Lật thẻ để xem đáp án rồi tự đánh giá.'}</p>
+    </div>
+  `;
+  document.getElementById('view-flash').innerHTML = html;
+  startFsTimer();
+}
+
+function flipFs() {
+  fs.flipped = true;
+  const card = document.getElementById('fsCard');
+  if (card) card.style.transform = 'rotateY(180deg)';
+  document.querySelector('.grade-buttons').classList.add('active');
+}
+
+function ans(g) {
+  const id = fs.queue[fs.pos];
+  grade(id, g);
+  fs.reviewed++;
+  if (g === 'hard') fs.queue.push(id);
+  fs.pos++;
+  fs.flipped = false;
+  drawFlash();
+}
+
+function simAdv() {
+  Store.set('ld_simOff', Store.get('ld_simOff', 0) + 1);
+  fs = { queue: [], pos: 0, flipped: false, startTs: Date.now(), reviewed: 0 };
+  renderFlash();
+}
+
+function resetLeit() {
+  Store.set('ld_leit', {});
+  Store.set('ld_simOff', 0);
+  fs = { queue: [], pos: 0, flipped: false, startTs: Date.now(), reviewed: 0 };
+  renderFlash();
+}
+
+let fsTid = null;
+function startFsTimer() {
+  if (fsTid) return;
+  if (!fs.startTs) fs.startTs = Date.now();
+  fsTid = setInterval(() => {
+    const el = document.getElementById('fsTimer');
+    if (!el) return;
+    const s = Math.floor((Date.now() - fs.startTs) / 1000);
+    el.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }, 1000);
+}
+
+function stopFsTimer() {
+  clearInterval(fsTid);
+  fsTid = null;
+}
+
+renderOverview();
+</script>
+
+</body>
+</html>
